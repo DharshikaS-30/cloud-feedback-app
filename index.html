@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cloud Feedback App</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+    }
+    .container {
+      width: 400px;
+      margin: 50px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    input, textarea {
+      width: 100%;
+      margin-top: 10px;
+      padding: 8px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 8px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Cloud Feedback Form</h2>
+  <input type="text" id="name" placeholder="Your Name">
+  <textarea id="message" placeholder="Your Feedback"></textarea>
+  <button onclick="submitFeedback()">Submit</button>
+  <p id="status"></p>
+</div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+<script>
+  var firebaseConfig = {
+    apiKey: "AIzaSyALPAc3KbE2YXziZ0fi1CEC9p2Skv2mZb0",
+    authDomain: "chat-app-bf824.firebaseapp.com",
+    projectId: "chat-app-bf824"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  var db = firebase.firestore();
+
+  function submitFeedback() {
+    var name = document.getElementById("name").value;
+    var message = document.getElementById("message").value;
+
+    if (name === "" || message === "") {
+      alert("Please fill all fields");
+      return;
+    }
+
+    db.collection("feedback").add({
+      name: name,
+      message: message,
+      timestamp: new Date()
+    }).then(() => {
+      document.getElementById("status").innerText =
+        "Feedback submitted successfully!";
+      document.getElementById("name").value = "";
+      document.getElementById("message").value = "";
+    });
+  }
+</script>
+
+</body>
+</html>
